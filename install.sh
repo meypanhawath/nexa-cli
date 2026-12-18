@@ -125,7 +125,7 @@ log "Workspace directory: ${NEXA_INSTALL_DIR}"
 
 case ":${PATH}:" in
   *":${NEXA_BIN_DIR}:"*)
-    printf '\n  Run \033[1mnexa\033[0m to start (first run walks you through Ollama or API key setup).\n\n'
+    printf '\n  Run \033[1mnexa\033[0m to start (first launch prompts for your Nexa access token).\n\n'
     ;;
   *)
     printf '\n'

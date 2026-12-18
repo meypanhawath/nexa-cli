@@ -7,13 +7,19 @@ Local-first agentic AI & RAG terminal assistant.
 - **Strict document grounding** — attach any file with `@file.md` (or `/attach <path>`) to answer strictly from that document with `[n]` line citations, or `/upload <path>` into your persistent knowledge base
 - **Works with local Ollama (free & private) or any OpenAI-compatible API** (OpenRouter, Groq, OpenAI)
 
-## Install (Linux & macOS)
+## Install
 
+### Linux & macOS
 ```bash
 curl -fsSL https://raw.githubusercontent.com/meypanhawath/nexa-cli/main/install.sh | bash
 ```
 
-If `uv` or Python 3.12 is not installed yet, the installer sets them up automatically. If you already have `uv`, it skips that step and installs straight into `~/.local/share/nexa`.
+### Windows (PowerShell)
+```powershell
+irm https://raw.githubusercontent.com/meypanhawath/nexa-cli/main/install.ps1 | iex
+```
+
+If `uv` or Python 3.12 is not installed yet, the installer sets them up automatically.
 
 ## Quick Start
 
@@ -21,34 +27,32 @@ If `uv` or Python 3.12 is not installed yet, the installer sets them up automati
 nexa
 ```
 
-On first launch, Nexa walks you through choosing **Local Ollama** (default `qwen3.5:2b` + `nomic-embed-text`) or an **OpenAI-compatible API key**, plus an optional free Tavily key for web search.
-
-Re-run configuration anytime:
-
-```bash
-nexa setup
-```
+On first launch, Nexa asks for your **Access Token** (for zero-setup Nexa Cloud with Groq, Gemini, Cloudflare Workers AI, and proxied web search). Press Enter blank to configure **Local Ollama** or a custom **OpenAI-compatible API** instead.
 
 ## Everyday Usage
 
 Inside `nexa`:
 
-- Ask normal questions directly (`What is a Python decorator?`)
+- Type **`/`** to open the live command menu (`↑`/`↓` to navigate, `Enter` to select)
+- **`/model`** — switch between Auto failover, Groq, Gemini, and Cloudflare Workers AI with arrow keys
+- **`/effort`** — choose `low`, `medium`, `high`, or `max` output & reasoning effort
+- **`/usage`** — inspect session token usage and your daily Cloud Proxy quota
+- **`/login`** — switch your access token or backend anytime
 - Attach a local document strictly for one question (`@README.md summarize the setup steps`)
-- Type `/thought` to expand the reasoning & retrieval trace of the last answer
 - Type `/upload notes.md` to index a Markdown/text file into your local knowledge base
-- Type `/help` to see all slash commands (`/mode`, `/web`, `/docs`, `/runs`, `/memory`, `/doctor`, `/new`, `/exit`)
 
 ## Upgrade
 
-Re-run the same installer command—your `.env`, `data/`, and `storage/` are preserved:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/meypanhawath/nexa-cli/main/install.sh | bash
-```
+Re-run the same installer command—your `.env`, `data/`, and `storage/` are preserved.
 
 ## Uninstall
 
+**Linux & macOS:**
 ```bash
 rm -rf ~/.local/share/nexa ~/.local/bin/nexa ~/.local/state/nexa
+```
+
+**Windows (PowerShell):**
+```powershell
+Remove-Item -Recurse -Force "$env:LOCALAPPDATA\nexa"
 ```
